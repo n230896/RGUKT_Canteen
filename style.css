@@ -1,46 +1,9 @@
-nav {
-    background-color: #F5E6CC;  /* Beach sand */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 18px 10px;
-    gap: 35px;
-    flex-wrap: wrap;
-}
-
-nav a {
-    color: #4B0082;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-nav a:hover {
-    color: #9B59B6;
-}
-
-button {
-    background-color: #6A0DAD;
-    color: white;
-    padding: 10px 15px;
-    border: none;
-    border-radius: 5px;
-    margin: 5px;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #4B0082;
-}
-
-p {
-    color: #4B0082;
-    font-weight: bold;
-}
-/* Body */
+/* General Body */
 body {
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     background-color: #F5E6CC;
-    margin: 20px;
+    margin: 0;
+    padding: 20px;
     color: #333;
 }
 
@@ -48,6 +11,34 @@ body {
 h1 {
     text-align: center;
     color: #4B0082;
+    margin: 20px;
+}
+
+/* Navigation Bar */
+nav {
+    background-color: #E6D5F7;
+    text-align: center;
+    padding: 18px;
+    border: 2px solid #9B59B6;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+nav a {
+    color: #4B0082;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 18px;
+}
+
+nav a:hover {
+    color: #9B59B6;
+}
+
+/* Main Content */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
 }
 
 /* Section Headings */
@@ -56,6 +47,7 @@ h2 {
     color: white;
     padding: 12px;
     border-radius: 8px;
+    text-align: center;
 }
 
 /* Sub Headings */
@@ -64,16 +56,17 @@ h3 {
 }
 
 /* Activity Boxes */
-.activity {
+.activity, .eventBox {
     background-color: #E6D5F7;
-    padding: 15px;
-    margin: 15px 0;
+    padding: 20px;
+    margin: 20px 0;
     border: 2px solid #9B59B6;
     border-radius: 8px;
 }
 
 /* Paragraphs */
 p {
+    color: #4B0082;
     font-size: 16px;
 }
 
@@ -84,11 +77,10 @@ button {
     padding: 10px 15px;
     border: none;
     border-radius: 5px;
-    cursor: pointer;
     margin: 5px;
+    cursor: pointer;
 }
 
-/* Button Hover */
 button:hover {
     background-color: #4B0082;
 }
@@ -113,6 +105,8 @@ hr {
     margin: 10px;
     width: 200px;
     display: inline-block;
+    vertical-align: top;
+    border-radius: 8px;
 }
 
 /* Mouse Event Box */
@@ -123,6 +117,7 @@ hr {
     width: 200px;
     text-align: center;
     border: 2px solid purple;
+    border-radius: 5px;
 }
 
 /* Input Fields */
@@ -130,26 +125,15 @@ input, select {
     padding: 8px;
     margin: 5px;
     border: 1px solid purple;
+    border-radius: 4px;
 }
 
-/* Form */
+/* Forms */
 form {
     background-color: #E6D5F7;
-    padding: 15px;
+    padding: 20px;
     border: 1px solid purple;
-    width: 300px;
-}
-
-/* Buttons */
-button {
-    background-color: #6A0DAD;
-    color: white;
-    padding: 10px;
-    border: none;
-    margin: 5px;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #4B0082;
+    border-radius: 8px;
+    max-width: 400px;
+    margin: 15px auto;
 }

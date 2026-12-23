@@ -1,38 +1,17 @@
-// Practical Activities 
-// 1. Create variables to store the canteen name, food item, price and quantity. 
-// 2. Demonstrate var, let and const. 
-// 3. Create global, function and block-scoped variables. 
-// 4. Demonstrate lexical scope using nested functions. 
-// 5. Display the results using console.log(). 
-
-
-
-// Practical Activities
-
 // 1. Create variables to store canteen details
-
 var canteenName = "RGUKT_Canteen";
 var item = "Curry Puff";
 var price = 20;
 var quantity = 200;
-
-
 // 2. Demonstrate var, let and const
-
 var canteen1 = "Campus Canteen";
 let cartItems = 5;
 const gstRate = 5;
-
 console.log("Var:", canteen1);
 console.log("Let:", cartItems);
 console.log("Const:", gstRate);
-
-
 // 3. Create global, function and block-scoped variables
-
-
 var a = 10;  // Global variable
-
 function display() {
 
     var b = 20;  // Function-scoped variable
@@ -48,8 +27,6 @@ function display() {
 }
 
 display();
-
-
 // 4. Demonstrate lexical scope using nested functions
 
 console.log("----- Activity 4 -----");
@@ -69,27 +46,12 @@ function outer() {
 }
 
 outer();
-
-
 // 5. Display results using console.log()
 console.log("Canteen Name:", canteenName);
 console.log("Food Item:", item);
 console.log("Price:", price);
 console.log("Quantity:", quantity);
 console.log("Total Amount:", price * quantity);
-
-
-
-// Practical Activities 
-// 1. Create a function to calculate the total price. 
-// 2. Create a function expression to calculate GST. 
-// 3. Create an arrow function to calculate discounts. 
-// 4. Use an anonymous function as an event callback. 
-// 5. Create an IIFE to initialize the application. 
-// 6. Demonstrate functions with and without parameters. 
-// 7. Demonstrate functions with and without return values. 
-
-
 // 1. Function Declaration - Calculate Total Price
 
 function calculateTotal(price, quantity) {
@@ -116,7 +78,6 @@ function executeExpression() {
     document.getElementById("gstOutput").innerHTML =
         "GST Amount = ₹" + gst;
 }
-
 
 // 3. Arrow Function - Calculate Discount
 
@@ -365,4 +326,140 @@ keyboardBox.addEventListener("keydown", function(event) {
 
 function testKeyboardEvents() {
     keyboardBox.focus();
+}
+
+
+// 1. Inline Event Handling
+// Implemented directly in HTML using onclick.
+
+
+// 2. DOM Event Properties
+
+let domButton = document.getElementById("domButton");
+
+domButton.onclick = function() {
+    document.getElementById("domOutput").innerHTML =
+        "DOM Event Property Executed!";
+};
+
+
+// 3. addEventListener()
+
+let eventButton = document.getElementById("eventButton");
+
+function showEvent() {
+    document.getElementById("eventOutput").innerHTML =
+        "Event Listener Added Successfully!";
+}
+
+eventButton.addEventListener("click", showEvent);
+
+
+// 4. removeEventListener()
+
+document.getElementById("removeButton").onclick = function() {
+
+    eventButton.removeEventListener("click", showEvent);
+
+    document.getElementById("eventOutput").innerHTML =
+        "Event Listener Removed!";
+};
+
+
+// 5. Auto Add to Cart using click()
+
+function autoAddToCart() {
+
+    document.getElementById("foodButton").click();
+
+}
+
+document.getElementById("foodButton").onclick = function() {
+
+    document.getElementById("autoOutput").innerHTML =
+        "Curry Puff Automatically Added to Cart!";
+
+};
+
+
+// 6. dispatchEvent()
+
+function generateCartEvent() {
+
+    let cartEvent = new Event("cartUpdate");
+
+    document.dispatchEvent(cartEvent);
+
+}
+
+document.addEventListener("cartUpdate", function() {
+
+    document.getElementById("customOutput").innerHTML =
+        "Shopping Cart Updated Successfully!";
+
+});
+
+
+// 7. CustomEvent() After Order Placement
+
+function placeCanteenOrder() {
+
+    let orderEvent = new CustomEvent("orderPlaced", {
+        detail: {
+            item: "Veg Biryani",
+            quantity: 2
+        }
+    });
+
+    document.dispatchEvent(orderEvent);
+
+}
+
+document.addEventListener("orderPlaced", function(event) {
+
+    let item = event.detail.item;
+    let quantity = event.detail.quantity;
+
+    document.getElementById("orderOutput").innerHTML =
+        "Order Placed: " + item +
+        "<br>Quantity: " + quantity;
+
+    alert("Your order has been placed successfully!");
+
+});
+
+
+
+// 1. Alert Popup
+function showAlert() {
+    alert("Your order has been placed successfully!");
+}
+
+// 2. Confirm Popup
+function confirmOrder() {
+    let choice = confirm("Do you want to confirm your food order?");
+
+    if (choice == true) {
+        document.getElementById("confirmOutput").innerHTML =
+            "Your order is confirmed!";
+        alert("Order Confirmed Successfully!");
+    }
+    else {
+        document.getElementById("confirmOutput").innerHTML =
+            "Your order was cancelled.";
+    }
+}
+
+// 3. Prompt Popup
+function enterCustomerName() {
+    let customerName = prompt("Please enter your name:");
+
+    if (customerName != null && customerName.trim() != "") {
+        document.getElementById("customerOutput").innerHTML =
+            "Welcome to RGUKT Canteen, " + customerName + "!";
+    }
+    else {
+        document.getElementById("customerOutput").innerHTML =
+            "You did not enter a name.";
+    }
 }

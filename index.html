@@ -150,7 +150,72 @@
 
 
     
+<h2>Module 4: JavaScript Event Handling</h2>
 
+<!-- 1. Inline Event Handling -->
+<h3>1. Inline Event Handling</h3>
+
+<button onclick="alert('Welcome to RGUKT Canteen!')">
+    Trigger Event
+</button>
+
+
+<!-- 2. DOM Event Properties -->
+<h3>2. DOM Event Properties</h3>
+
+<button id="domButton">Click DOM Event</button>
+<p id="domOutput"></p>
+
+
+<!-- 3. addEventListener() -->
+<h3>3. Add Event Listener</h3>
+
+<button id="eventButton">Add Event Listener</button>
+<p id="eventOutput"></p>
+
+
+<!-- 4. removeEventListener() -->
+<h3>4. Remove Event Listener</h3>
+
+<button id="removeButton">Remove Event Listener</button>
+
+
+<!-- 5. Auto Add to Cart -->
+<h3>5. Auto Add to Cart</h3>
+
+<button id="foodButton">Curry Puff</button>
+
+<button onclick="autoAddToCart()">Auto Add to Cart</button>
+
+<p id="autoOutput"></p>
+
+
+<!-- 6. dispatchEvent() -->
+<h3>6. Generate Custom Cart Event</h3>
+
+<button onclick="generateCartEvent()">Generate Custom Event</button>
+
+<p id="customOutput"></p>
+
+
+<h3>7. Order Placement Event</h3>
+
+<button onclick="placeCanteenOrder()">Place Order</button>
+
+<p id="orderOutput"></p>
+
+<h2>Module 5: JavaScript Popup Boxes</h2>
+
+<h3>1. Alert Popup</h3>
+<button onclick="showAlert()">Alert Box</button>
+
+<h3>2. Confirm Order</h3>
+<button onclick="confirmOrder()">Confirm Order</button>
+<p id="confirmOutput"></p>
+
+<h3>3. Prompt Box</h3>
+<button onclick="enterCustomerName()">Enter Customer Name</button>
+<p id="customerOutput"></p>
 
 <script src="script.js" defer></script> 
 
