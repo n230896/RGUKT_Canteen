@@ -137,3 +137,15 @@ form {
     max-width: 400px;
     margin: 15px auto;
 }
+#food {
+    text-align: center;
+}
+
+.activity {
+    background-color: #E6D5F7;
+    border: 2px solid #9B59B6;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 600px;
+    border-radius: 8px;
+}

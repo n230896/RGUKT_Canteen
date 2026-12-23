@@ -380,28 +380,14 @@ document.getElementById("foodButton").onclick = function() {
         "Curry Puff Automatically Added to Cart!";
 
 };
-
-
-// 6. dispatchEvent()
-
 function generateCartEvent() {
-
     let cartEvent = new Event("cartUpdate");
-
     document.dispatchEvent(cartEvent);
-
 }
-
 document.addEventListener("cartUpdate", function() {
-
     document.getElementById("customOutput").innerHTML =
         "Shopping Cart Updated Successfully!";
-
 });
-
-
-// 7. CustomEvent() After Order Placement
-
 function placeCanteenOrder() {
 
     let orderEvent = new CustomEvent("orderPlaced", {
@@ -414,7 +400,6 @@ function placeCanteenOrder() {
     document.dispatchEvent(orderEvent);
 
 }
-
 document.addEventListener("orderPlaced", function(event) {
 
     let item = event.detail.item;
@@ -427,15 +412,9 @@ document.addEventListener("orderPlaced", function(event) {
     alert("Your order has been placed successfully!");
 
 });
-
-
-
-// 1. Alert Popup
 function showAlert() {
     alert("Your order has been placed successfully!");
 }
-
-// 2. Confirm Popup
 function confirmOrder() {
     let choice = confirm("Do you want to confirm your food order?");
 
@@ -449,8 +428,6 @@ function confirmOrder() {
             "Your order was cancelled.";
     }
 }
-
-// 3. Prompt Popup
 function enterCustomerName() {
     let customerName = prompt("Please enter your name:");
 
@@ -462,4 +439,40 @@ function enterCustomerName() {
         document.getElementById("customerOutput").innerHTML =
             "You did not enter a name.";
     }
+}
+function calculateFinalBill() {
+
+    let price = Number(document.getElementById("billFood").value);
+    let quantity = Number(document.getElementById("billQuantity").value);
+
+    if (quantity < 1 || !Number.isInteger(quantity)) {
+        alert("Please enter a valid quantity!");
+        return;
+    }
+
+    let subtotal = price * quantity;
+
+    // GST = 5%
+    let gst = subtotal * 0.05;
+
+    // Discount = 10%
+    let discount = subtotal * 0.10;
+
+    // Final Bill
+    let total = subtotal + gst - discount;
+
+    document.getElementById("billItem").innerHTML =
+        "Food Price: ₹" + price + " × " + quantity;
+
+    document.getElementById("billSubtotal").innerHTML =
+        "Subtotal: ₹" + subtotal.toFixed(2);
+
+    document.getElementById("billGST").innerHTML =
+        "GST (5%): ₹" + gst.toFixed(2);
+
+    document.getElementById("billDiscount").innerHTML =
+        "Discount (10%): -₹" + discount.toFixed(2);
+
+    document.getElementById("finalAmount").innerHTML =
+        "Final Amount: ₹" + total.toFixed(2);
 }

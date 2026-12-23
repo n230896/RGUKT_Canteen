@@ -27,6 +27,7 @@
 </button>
 <p id="declarationOutput"></p>
 
+
 <h3>2. Function Expression</h3>
 <button onclick="executeExpression()">
     Execute Function Expression
@@ -217,7 +218,40 @@
 <button onclick="enterCustomerName()">Enter Customer Name</button>
 <p id="customerOutput"></p>
 
-<script src="script.js" defer></script> 
+<script src="script.js" defer></script>
+<h2 id="food">Food Menu & Shopping Cart</h2>
+
+<div class="activity">
+    <h3>Order Bill Details</h3>
+
+    <label>Food Item:</label>
+    <select id="billFood">
+        <option value="15">Samosa - ₹15</option>
+        <option value="20">Curry Puff - ₹20</option>
+        <option value="60">Veg Biryani - ₹60</option>
+        <option value="40">Masala Dosa - ₹40</option>
+    </select>
+
+    <br><br>
+
+    <label>Quantity:</label>
+    <input type="number" id="billQuantity" value="1" min="1">
+
+    <br><br>
+
+    <button onclick="calculateFinalBill()">
+        Calculate Bill
+    </button>
+
+    <h3>Bill Summary</h3>
+
+    <p id="billItem"></p>
+    <p id="billSubtotal"></p>
+    <p id="billGST"></p>
+    <p id="billDiscount"></p>
+    <h3 id="finalAmount"></h3>
+</div>
+ 
 
 </body>
 </html>
