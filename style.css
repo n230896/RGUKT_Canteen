@@ -1,0 +1,9 @@
+nav {
+    background-color: #fffefe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 10px;
+    gap: 35px;  /* Space between navigation links */
+    flex-wrap: wrap;
+}   
