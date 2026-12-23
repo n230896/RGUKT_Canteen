@@ -1,9 +1,14 @@
 // Practical Activities 
-// 1. Create a function to calculate the total price. 
-// 2. Create a function expression to calculate GST. 
-// 3. Create an arrow function to calculate discounts. 
-// 4. Use an anonymous function as an event callback. 
-// 5. Create an IIFE to initialize the application. 
-// 6. Demonstrate functions with and without parameters. 
-// 7. Demonstrate functions with and without return values.
+// 1. Create variables to store the canteen name, food item, price and quantity. 
+// 2. Demonstrate var, let and const. 
+// 3. Create global, function and block-scoped variables. 
+// 4. Demonstrate lexical scope using nested functions. 
+// 5. Display the results using console.log(). 
+
+
+// 1. Create variables to store the canteen name, food item, price and quantity. 
+var Name = "RGUKT_Nuzvid"
+var Fitem = "Curry puff"
+var price = 20;
+var quantity= 200;
 
