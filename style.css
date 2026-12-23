@@ -1,9 +1,155 @@
 nav {
-    background-color: #fffefe;
+    background-color: #F5E6CC;  /* Beach sand */
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 18px 10px;
-    gap: 35px;  /* Space between navigation links */
+    gap: 35px;
     flex-wrap: wrap;
-}   
+}
+
+nav a {
+    color: #4B0082;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #9B59B6;
+}
+
+button {
+    background-color: #6A0DAD;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #4B0082;
+}
+
+p {
+    color: #4B0082;
+    font-weight: bold;
+}
+/* Body */
+body {
+    font-family: Arial;
+    background-color: #F5E6CC;
+    margin: 20px;
+    color: #333;
+}
+
+/* Main Heading */
+h1 {
+    text-align: center;
+    color: #4B0082;
+}
+
+/* Section Headings */
+h2 {
+    background-color: #6A0DAD;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+/* Sub Headings */
+h3 {
+    color: #5B238A;
+}
+
+/* Activity Boxes */
+.activity {
+    background-color: #E6D5F7;
+    padding: 15px;
+    margin: 15px 0;
+    border: 2px solid #9B59B6;
+    border-radius: 8px;
+}
+
+/* Paragraphs */
+p {
+    font-size: 16px;
+}
+
+/* Buttons */
+button {
+    background-color: #6A0DAD;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+/* Button Hover */
+button:hover {
+    background-color: #4B0082;
+}
+
+/* Output */
+.output {
+    color: #4B0082;
+    font-weight: bold;
+}
+
+/* Horizontal Line */
+hr {
+    border: 1px solid #9B59B6;
+    margin: 20px 0;
+}
+
+/* Food Cards */
+.food {
+    background-color: #E6D5F7;
+    border: 2px solid #9B59B6;
+    padding: 15px;
+    margin: 10px;
+    width: 200px;
+    display: inline-block;
+}
+
+/* Mouse Event Box */
+#mouseBox {
+    background-color: #E6D5F7;
+    color: black;
+    padding: 25px;
+    width: 200px;
+    text-align: center;
+    border: 2px solid purple;
+}
+
+/* Input Fields */
+input, select {
+    padding: 8px;
+    margin: 5px;
+    border: 1px solid purple;
+}
+
+/* Form */
+form {
+    background-color: #E6D5F7;
+    padding: 15px;
+    border: 1px solid purple;
+    width: 300px;
+}
+
+/* Buttons */
+button {
+    background-color: #6A0DAD;
+    color: white;
+    padding: 10px;
+    border: none;
+    margin: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #4B0082;
+}

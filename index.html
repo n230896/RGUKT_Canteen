@@ -17,6 +17,138 @@
         <a href="#food">Food Menu & Shopping Cart</a>
     </nav>
 
+    <button onclick="exploreVariables()">Explore Variable Scope</button>
+<p id="scopeOutput"></p>
+<h2>JavaScript Function Demonstration</h2>
+
+<h3>1. Function Declaration</h3>
+<button onclick="executeDeclaration()">
+    Execute Function Declaration
+</button>
+<p id="declarationOutput"></p>
+
+<h3>2. Function Expression</h3>
+<button onclick="executeExpression()">
+    Execute Function Expression
+</button>
+<p id="expressionOutput"></p>
+
+<h3>3. Arrow Function</h3>
+<button onclick="executeArrow()">
+    Execute Arrow Function
+</button>
+<p id="arrowOutput"></p>
+
+<h3>4. Anonymous Function</h3>
+<button id="anonymousBtn">
+    Execute Anonymous Function
+</button>
+<p id="anonymousOutput"></p>
+
+<h3>5. IIFE</h3>
+<button onclick="executeIIFE()">
+    Execute IIFE
+</button>
+<p id="iifeOutput"></p>
+
+```html
+<h2>Module 3: JavaScript Events</h2>
+
+<!-- 1. Food Item Cards -->
+<h3>1. Food Menu</h3>
+
+<div class="food">
+    <h3>Samosa</h3>
+    <p>Price: ₹15</p>
+    <button onclick="addToCart('Samosa')">Add to Cart</button>
+</div>
+
+<div class="food">
+    <h3>Curry Puff</h3>
+    <p>Price: ₹20</p>
+    <button onclick="addToCart('Curry Puff')">Add to Cart</button>
+</div>
+
+<div class="food">
+    <h3>Veg Biryani</h3>
+    <p>Price: ₹60</p>
+    <button onclick="addToCart('Veg Biryani')">Add to Cart</button>
+</div>
+
+<p id="cartMessage"></p>
+
+
+<!-- 2. Click and Double Click -->
+<h3>2. Click and Double Click Events</h3>
+
+<button id="clickBtn">Click Me</button>
+<button id="dblClickBtn">Double Click Me</button>
+
+<p id="clickOutput"></p>
+
+
+<!-- 3. Mouseover and Mouseout -->
+<h3>3. Mouse Events</h3>
+
+<div id="mouseBox">
+    Move Mouse Here
+</div>
+
+<button onclick="testMouseEvents()">Test Mouse Events</button>
+<p id="mouseOutput"></p>
+
+
+<!-- 4. Search Input -->
+<h3>4. Search Food Items</h3>
+
+<input type="text" id="searchBox" placeholder="Search food items">
+
+<p id="searchOutput"></p>
+
+
+<!-- 5. Order Form -->
+<h3>5. College Canteen Order Form</h3>
+
+<form id="orderForm">
+
+    <label>Student Name:</label>
+    <input type="text" id="studentName" placeholder="Enter your name" required>
+
+    <br><br>
+
+    <label>Food Item:</label>
+    <select id="foodItem">
+        <option>Samosa</option>
+        <option>Curry Puff</option>
+        <option>Veg Biryani</option>
+    </select>
+
+    <br><br>
+
+    <label>Quantity:</label>
+    <input type="number" id="foodQuantity" min="1" required>
+
+    <br><br>
+
+    <button type="submit">Place Order</button>
+
+</form>
+
+<button onclick="testFormEvents()">Test Form Events</button>
+
+<p id="formOutput"></p>
+
+
+<!-- 6. Keyboard Event -->
+<h3>6. Keyboard Events</h3>
+
+<input type="text" id="keyboardBox" placeholder="Press any key">
+
+<p id="keyboardOutput"></p>
+
+<button onclick="testKeyboardEvents()">Test Keyboard Events</button>
+
+
     
 
 

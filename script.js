@@ -6,48 +6,39 @@
 // 5. Display the results using console.log(). 
 
 
-// 1. Create variables to store the canteen name, food item, price and quantity. 
+
+// Practical Activities
+
+// 1. Create variables to store canteen details
+
 var canteenName = "RGUKT_Canteen";
-var item = "Curry puff";
+var item = "Curry Puff";
 var price = 20;
-var quantity= 200;
+var quantity = 200;
 
 
-// 2. Demonstrate var, let and const. 
-// Demonstrate var, let and const
+// 2. Demonstrate var, let and const
 
 var canteen1 = "Campus Canteen";
-
 let cartItems = 5;
-
 const gstRate = 5;
 
-console.log(canteen1);
-console.log(cartItems);
-console.log(gstRate);
+console.log("Var:", canteen1);
+console.log("Let:", cartItems);
+console.log("Const:", gstRate);
 
 
-// 3. Create global, function and block-scoped variables. 
-const canteen_Name = "RGUKT_Canteen"; 
-function displayCanteen() { 
-console.log(canteen_Name); 
-} 
+// 3. Create global, function and block-scoped variables
 
 
-
-// 3. Create global, function and block-scoped variables. 
-// Global variable
-var a = 10;
+var a = 10;  // Global variable
 
 function display() {
 
-    // Function-scoped variable
-    var b = 20;
+    var b = 20;  // Function-scoped variable
 
     if (true) {
-
-        // Block-scoped variable
-        let c = 30;
+        let c = 30;  // Block-scoped variable
 
         console.log("Block Variable:", c);
     }
@@ -58,18 +49,320 @@ function display() {
 
 display();
 
-// 4. Demonstrate lexical scope using nested functions. 
+
+// 4. Demonstrate lexical scope using nested functions
+
+console.log("----- Activity 4 -----");
+
 function outer() {
-    let a = 10;
+
+    let x = 100;
 
     function inner() {
-        let b = 20;
+        let y = 200;
 
-        console.log("Outer variable:", a);
-        console.log("Inner variable:", b);
+        console.log("Outer Variable:", x);
+        console.log("Inner Variable:", y);
     }
 
     inner();
 }
 
 outer();
+
+
+// 5. Display results using console.log()
+console.log("Canteen Name:", canteenName);
+console.log("Food Item:", item);
+console.log("Price:", price);
+console.log("Quantity:", quantity);
+console.log("Total Amount:", price * quantity);
+
+
+
+// Practical Activities 
+// 1. Create a function to calculate the total price. 
+// 2. Create a function expression to calculate GST. 
+// 3. Create an arrow function to calculate discounts. 
+// 4. Use an anonymous function as an event callback. 
+// 5. Create an IIFE to initialize the application. 
+// 6. Demonstrate functions with and without parameters. 
+// 7. Demonstrate functions with and without return values. 
+
+
+// 1. Function Declaration - Calculate Total Price
+
+function calculateTotal(price, quantity) {
+    return price * quantity;
+}
+
+function executeDeclaration() {
+    let total = calculateTotal(20, 3);
+
+    document.getElementById("totalOutput").innerHTML =
+        "Total Price = ₹" + total;
+}
+
+
+// 2. Function Expression - Calculate GST
+
+const calculateGST = function(amount) {
+    return amount * 0.05;
+};
+
+function executeExpression() {
+    let gst = calculateGST(100);
+
+    document.getElementById("gstOutput").innerHTML =
+        "GST Amount = ₹" + gst;
+}
+
+
+// 3. Arrow Function - Calculate Discount
+
+const calculateDiscount = (amount) => amount * 0.10;
+
+function executeArrow() {
+    let discount = calculateDiscount(200);
+
+    document.getElementById("discountOutput").innerHTML =
+        "Discount = ₹" + discount;
+}
+
+
+// 4. Anonymous Function - Event Callback
+
+document.getElementById("addBtn").addEventListener("click", function() {
+
+    document.getElementById("cartOutput").innerHTML =
+        "Curry Puff added to cart successfully!";
+
+    alert("Food item added to cart!");
+});
+
+
+// 5. IIFE - Initialize Application
+
+function executeIIFE() {
+
+    (function() {
+        document.getElementById("iifeOutput").innerHTML =
+            "RGUKT Canteen Application Initialized!";
+    })();
+
+}
+
+
+// 6. With and Without Parameters
+
+function addToCart(item, quantity) {
+    return item + " - Quantity: " + quantity;
+}
+
+function welcome() {
+    return "Welcome to RGUKT Canteen!";
+}
+
+function executeParameters() {
+
+    let result1 = addToCart("Biryani", 2);
+    let result2 = welcome();
+
+    document.getElementById("parameterOutput").innerHTML =
+        result1 + "<br>" + result2;
+}
+
+
+// 7. With and Without Return Values
+
+function calculateBill(price, quantity) {
+    return price * quantity;
+}
+
+function showMessage() {
+    console.log("Order placed successfully!");
+}
+
+function executeReturn() {
+
+    let bill = calculateBill(50, 2);
+
+    showMessage();
+
+    document.getElementById("returnOutput").innerHTML =
+        "Final Bill = ₹" + bill +
+        "<br>Order placed successfully!";
+}
+
+
+
+// 1. Function Declaration
+function executeDeclaration() {
+    function calculateTotal(price, quantity) {
+        return price * quantity;
+    }
+
+    let total = calculateTotal(20, 3);
+
+    document.getElementById("declarationOutput").innerHTML =
+        "Total Price: ₹" + total;
+}
+
+
+// 2. Function Expression
+function executeExpression() {
+    const calculateGST = function(amount) {
+        return amount * 0.05;
+    };
+
+    let gst = calculateGST(100);
+
+    document.getElementById("expressionOutput").innerHTML =
+        "GST Amount: ₹" + gst;
+}
+
+
+// 3. Arrow Function
+function executeArrow() {
+    const calculateDiscount = (amount) => amount * 0.10;
+
+    let discount = calculateDiscount(200);
+
+    document.getElementById("arrowOutput").innerHTML =
+        "Discount: ₹" + discount;
+}
+
+
+// 4. Anonymous Function
+document.getElementById("anonymousBtn").addEventListener("click", function() {
+
+    document.getElementById("anonymousOutput").innerHTML =
+        "Your order button was clicked successfully!";
+
+    alert("Item added to canteen cart!");
+});
+
+
+// 5. IIFE
+function executeIIFE() {
+
+    (function() {
+
+        document.getElementById("iifeOutput").innerHTML =
+            "RGUKT Canteen Application Initialized!";
+
+    })();
+
+}
+
+
+function exploreVariables() {
+    let message = "Global, Function and Block Scope demonstrated!";
+
+    document.getElementById("scopeOutput").innerHTML = message;
+
+    console.log(message);
+}
+// 1. Add Food to Cart
+
+function addToCart(item) {
+    document.getElementById("cartMessage").innerHTML =
+        item + " added to cart successfully!";
+
+    alert(item + " added to cart!");
+}
+
+
+// 2. Click and Double Click Events
+
+document.getElementById("clickBtn").addEventListener("click", function() {
+    document.getElementById("clickOutput").innerHTML =
+        "Button clicked once!";
+});
+
+document.getElementById("dblClickBtn").addEventListener("dblclick", function() {
+    document.getElementById("clickOutput").innerHTML =
+        "Button double clicked!";
+});
+
+
+// 3. Mouseover and Mouseout Events
+
+let mouseBox = document.getElementById("mouseBox");
+
+mouseBox.addEventListener("mouseover", function() {
+    mouseBox.style.backgroundColor = "purple";
+    mouseBox.style.color = "white";
+});
+
+mouseBox.addEventListener("mouseout", function() {
+    mouseBox.style.backgroundColor = "#E6D5F7";
+    mouseBox.style.color = "black";
+});
+
+function testMouseEvents() {
+    alert("Move your mouse over the Mouse Events box!");
+}
+
+
+// 4. Search using Input and Keyup
+
+let searchBox = document.getElementById("searchBox");
+
+searchBox.addEventListener("input", function() {
+    document.getElementById("searchOutput").innerHTML =
+        "Searching for: " + searchBox.value;
+});
+
+searchBox.addEventListener("keyup", function() {
+    console.log("Key released:", searchBox.value);
+});
+
+
+// 5. Order Form using Submit, Focus and Blur
+
+let studentName = document.getElementById("studentName");
+
+studentName.addEventListener("focus", function() {
+    studentName.style.backgroundColor = "#E6D5F7";
+});
+
+studentName.addEventListener("blur", function() {
+    studentName.style.backgroundColor = "white";
+});
+
+document.getElementById("orderForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = studentName.value;
+    let item = document.getElementById("foodItem").value;
+    let quantity = document.getElementById("foodQuantity").value;
+
+    document.getElementById("formOutput").innerHTML =
+        "Thank you " + name +
+        "! Your order is " + quantity + " " + item + ".";
+
+    alert("Order placed successfully!");
+});
+
+function testFormEvents() {
+    alert("Click the Student Name box to test Focus and click outside to test Blur.");
+    studentName.focus();
+}
+
+
+// 6. Keyboard Keydown Event
+
+let keyboardBox = document.getElementById("keyboardBox");
+
+keyboardBox.addEventListener("keydown", function(event) {
+    document.getElementById("keyboardOutput").innerHTML =
+        "Key Pressed: " + event.key;
+
+    console.log("Key pressed:", event.key);
+});
+
+function testKeyboardEvents() {
+    keyboardBox.focus();
+}
