@@ -58,7 +58,7 @@ document.getElementById('clear-cart').addEventListener('click', () => {
 });
 
 document.getElementById('combo').addEventListener('click', () => {
-  [['Chicken Biryani', 150],[['Pepsi',]] ['Fresh Juice', 40]].forEach(([name, price]) => {
+  [['Chicken Biryani', 150], ['Fresh Juice', 40]].forEach(([name, price]) => {
     const existing = cart.find(item => item.name === name);
     if (existing) existing.qty += 1;
     else cart.push({ name, price, qty: 1 });
@@ -102,6 +102,40 @@ document.querySelectorAll('.filter').forEach(button => {
 
 updateCart();
 
+// AOS: gentle reveal effects while scrolling.
+if (window.AOS) {
+  AOS.init({
+    duration: 650,
+    once: true,
+    offset: 70
+  });
+}
+
+// Vanilla Tilt: light 3D movement on food cards.
+if (window.VanillaTilt) {
+  VanillaTilt.init(document.querySelectorAll('.food-card'), {
+    max: 5,
+    speed: 450,
+    glare: true,
+    'max-glare': 0.12
+  });
+}
+
+// Typed.js: rotating welcome messages in the hero section.
+if (window.Typed && document.getElementById('hero-typed')) {
+  new Typed('#hero-typed', {
+    strings: [
+      'Fresh, hygienic and affordable meals.',
+      'Your campus favourites, served fresh.',
+      'Order easily and enjoy your meal!'
+    ],
+    typeSpeed: 38,
+    backSpeed: 22,
+    backDelay: 1700,
+    loop: true,
+    smartBackspace: true
+  });
+}
 
 function showPopup(title, content, buttons = ['OK']) {
   document.getElementById('popup-title').textContent = title;
@@ -153,5 +187,149 @@ document.addEventListener('keydown', event => {
 });
 
 window.addEventListener('load', () => {
-  showPopup('Welcome to NAYUDU Gari Canteen!', '<p>Fresh, tasty and affordable food for our campus. Browse the menu, add your favourites to the cart and track your demo order.</p>', ['OK']);
+    showPopup(
+        'Welcome to NAYUDU Gari Canteen!',
+        `
+        <div class="welcome-popup">
+            <img src="images/image.png" alt="NAYUDU Gari Canteen">
+            <p>Fresh, tasty and affordable food for our campus.</p>
+            <p>Browse the menu, add your favourites and enjoy!</p>
+        </div>
+        `,
+        ['OK']
+    );
+});
+
+// GSAP and ScrollTrigger
+gsap.registerPlugin(ScrollTrigger);
+
+// Smooth scrolling with Lenis
+const lenis = new Lenis({
+    duration: 1.2,
+    smoothWheel: true,
+    wheelMultiplier: 0.9
+});
+
+lenis.on("scroll", ScrollTrigger.update);
+
+gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+});
+
+gsap.ticker.lagSmoothing(0);
+
+// Hero entrance animation
+gsap.from(".hero", {
+    opacity: 0,
+    y: 70,
+    duration: 1.3,
+    ease: "power3.out"
+});
+
+// Heading animation
+gsap.from("h1", {
+    opacity: 0,
+    y: -35,
+    duration: 1,
+    ease: "back.out(1.7)"
+});
+
+// Menu heading reveal
+gsap.from("#menu h2", {
+    scrollTrigger: {
+        trigger: "#menu",
+        start: "top 80%"
+    },
+    opacity: 0,
+    x: -60,
+    duration: 0.9,
+    ease: "power2.out"
+});
+
+// Food card stagger animation
+gsap.from(".food-card", {
+    scrollTrigger: {
+        trigger: ".food-card",
+        start: "top 85%"
+    },
+    opacity: 0,
+    y: 65,
+    scale: 0.85,
+    duration: 0.8,
+    stagger: 0.15,
+    ease: "back.out(1.5)"
+});
+
+// 3D food card hover
+if (typeof VanillaTilt !== "undefined") {
+    VanillaTilt.init(document.querySelectorAll(".food-card"), {
+        max: 7,
+        speed: 500,
+        glare: true,
+        "max-glare": 0.2,
+        scale: 1.03
+    });
+}
+
+// Cart section reveal
+gsap.from("#cart", {
+    scrollTrigger: {
+        trigger: "#cart",
+        start: "top 85%"
+    },
+    opacity: 0,
+    x: 80,
+    duration: 1,
+    ease: "power2.out"
+});
+
+// Button click animation
+document.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+        gsap.fromTo(button,
+            { scale: 0.92 },
+            {
+                scale: 1,
+                duration: 0.35,
+                ease: "elastic.out(1, 0.4)"
+            }
+        );
+    });
+});
+
+// Popup entrance animation
+const originalShowPopup = showPopup;
+
+showPopup = function(title, content, buttons = ["OK"]) {
+    originalShowPopup(title, content, buttons);
+
+    const popupCard = document.querySelector(".popup-card");
+
+    if (popupCard) {
+        gsap.fromTo(popupCard,
+            {
+                opacity: 0,
+                scale: 0.75,
+                y: 60
+            },
+            {
+                opacity: 1,
+                scale: 1,
+                y: 0,
+                duration: 0.65,
+                ease: "back.out(1.7)"
+            }
+        );
+    }
+};
+
+// Footer reveal
+gsap.from("footer", {
+    scrollTrigger: {
+        trigger: "footer",
+        start: "top 95%"
+    },
+    opacity: 0,
+    y: 40,
+    duration: 0.8
 });
