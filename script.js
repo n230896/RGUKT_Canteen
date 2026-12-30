@@ -1,4 +1,6 @@
 const cart = [];
+let currentOrder = null;
+let orderNumber = 1001;
 const money = value => `₹${Math.round(value)}`;
 
 function updateCart() {
@@ -15,6 +17,7 @@ function updateCart() {
         <span>${money(item.price * item.qty)} <button class="remove" data-remove="${index}">Remove</button></span>
       </div>`).join('');
   }
+
 
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const gst = subtotal * 0.05;
@@ -47,13 +50,15 @@ document.getElementById('cart-items').addEventListener('click', event => {
 });
 
 document.getElementById('clear-cart').addEventListener('click', () => {
+  if (!cart.length) { showPopup('Cart is empty', '<p>There are no items to clear.</p>', ['OK']); return; }
+  if (!window.confirm('Are you sure you want to clear all items from your cart?')) return;
   cart.length = 0;
   updateCart();
   document.getElementById('order-message').textContent = 'Your cart has been cleared.';
 });
 
 document.getElementById('combo').addEventListener('click', () => {
-  [['Chicken Biryani', 150], ['Fresh Juice', 40]].forEach(([name, price]) => {
+  [['Chicken Biryani', 150],[['Pepsi',]] ['Fresh Juice', 40]].forEach(([name, price]) => {
     const existing = cart.find(item => item.name === name);
     if (existing) existing.qty += 1;
     else cart.push({ name, price, qty: 1 });
@@ -63,13 +68,14 @@ document.getElementById('combo').addEventListener('click', () => {
 });
 
 document.getElementById('place-order').addEventListener('click', () => {
-  const message = document.getElementById('order-message');
   if (!cart.length) {
-    message.textContent = 'Please add at least one item before placing your order.';
+    showPopup('Your cart is empty', '<p>Please add food items before confirming your order.</p>', ['OK']);
     return;
   }
-  message.textContent = 'Order prepared! Please complete your pickup details below. (Demo only — no payment or server submission.)';
-  document.getElementById('pickup').scrollIntoView({ behavior: 'smooth' });
+  if (!window.confirm('Confirm your canteen order?')) return;
+  currentOrder = { id: `RGK${orderNumber++}`, items: cart.map(item => ({ ...item })), status: 1 };
+  document.getElementById('order-message').textContent = `Order ${currentOrder.id} confirmed! This is a demo order.`;
+  showTracking();
 });
 
 let activeFilter = 'All';
@@ -94,19 +100,58 @@ document.querySelectorAll('.filter').forEach(button => {
   });
 });
 
-document.getElementById('notice-btn').addEventListener('click', () => {
-  document.getElementById('special-message').textContent = 'Notice: Please keep your student ID ready when collecting your order.';
-});
-document.getElementById('combo-price').addEventListener('click', () => {
-  document.getElementById('special-message').textContent = 'Chicken Biryani + Fresh Juice: ₹190 before the student discount.';
-});
-
-document.getElementById('pickup-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const name = document.getElementById('student-name').value.trim();
-  const slot = document.getElementById('pickup-slot').value;
-  if (!name || !slot) return;
-  document.getElementById('pickup-message').textContent = `Thanks, ${name}! Your pickup slot is ${slot}. (Demo booking only.)`;
-});
-
 updateCart();
+
+
+function showPopup(title, content, buttons = ['OK']) {
+  document.getElementById('popup-title').textContent = title;
+  document.getElementById('popup-content').innerHTML = content;
+  const actions = document.getElementById('popup-actions');
+  actions.innerHTML = '';
+  buttons.forEach(label => {
+    const button = document.createElement('button');
+    button.className = 'button' + (label === 'Cancel' ? ' button-light' : '');
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      if (label === 'View Menu') document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+      closePopup();
+    });
+    actions.appendChild(button);
+  });
+  document.getElementById('popup').hidden = false;
+}
+
+function closePopup() {
+  document.getElementById('popup').hidden = true;
+}
+
+function showTracking() {
+  if (!currentOrder) {
+    showPopup('No active order', '<p>You have not placed an order yet. Add items to your cart and confirm your order to track it here.</p>', ['OK', 'View Menu']);
+    return;
+  }
+  const steps = ['Order received by canteen', 'Food is being prepared', 'Ready for pickup'];
+  const progress = steps.map((step, index) => `<div class="track-step ${index < currentOrder.status ? 'done' : ''}"><span class="track-dot"></span>${step}</div>`).join('');
+  showPopup('Track Your Order', `<p><strong>Order ID: ${currentOrder.id}</strong></p><div class="track-steps">${progress}</div><p>Your order status is shown here as a demonstration. Live canteen tracking is not connected.</p>`, ['OK', 'Refresh Status']);
+  const refresh = [...document.querySelectorAll('#popup-actions button')].find(button => button.textContent === 'Refresh Status');
+  if (refresh) refresh.addEventListener('click', () => {
+    currentOrder.status = Math.min(currentOrder.status + 1, 3);
+    showTracking();
+  });
+}
+
+document.getElementById('track-order').addEventListener('click', showTracking);
+document.getElementById('canteen-alert').addEventListener('click', () => {
+  showPopup('Canteen Alert', '<p>Welcome to NAYUDU Canteen! Please check your cart before confirming an order. Keep your student ID ready when collecting food.</p>', ['OK']);
+});
+document.getElementById('popup-close').addEventListener('click', closePopup);
+document.getElementById('popup').addEventListener('click', event => {
+  if (event.target.id === 'popup') closePopup();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closePopup();
+});
+
+window.addEventListener('load', () => {
+  showPopup('Welcome to NAYUDU Gari Canteen!', '<p>Fresh, tasty and affordable food for our campus. Browse the menu, add your favourites to the cart and track your demo order.</p>', ['OK']);
+});

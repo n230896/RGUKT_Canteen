@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RGUKT Campus Canteen</title>
+  <title>NAYUDU Gari Canteen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -11,22 +11,23 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#home">RGUKT <span>Campus Canteen</span></a>
+    <a class="brand" href="#home">NAYUDU <span>Gari Canteen</span></a>
     <nav aria-label="Main navigation">
       <a href="#home">Home</a>
       <a href="#menu">Menu</a>
       <a href="#cart">Cart <span id="cart-count" class="count">0</span></a>
-      <a href="#specials">Today's Specials</a>
-      <a href="#pickup">Pickup &amp; Desk</a>
+      <button class="button nav-button" id="track-order">Track Order</button>
+      <button class="button button-light nav-button" id="canteen-alert">Canteen Alert</button>
     </nav>
   </header>
 
   <main class="container">
     <section class="hero panel" id="home">
-      <p class="eyebrow">FRESH • TASTY • STUDENT FRIENDLY</p>
-      <h1>Your Campus, Your Canteen.</h1>
-      <p>Fresh, hygienic and affordable meals for RGUKT students and staff.</p>
-      <p class="timing">Open daily: <strong>7:30 AM – 8:30 PM</strong></p>
+<div class="biryani-heading">
+    <img src="images/image.png" alt="Nayudu Gari Canteen">
+    <h1>NAYUDU Gari Cantee</h1>
+</div>
+      <p>Fresh, hygienic and affordable meals.</p>
       <a class="button" href="#menu">Explore Today's Menu</a>
     </section>
 
@@ -49,42 +50,37 @@
       </div>
       <div class="menu-grid" id="menu-grid">
         <article class="food-card" data-name="Veg Fried Rice" data-type="Veg" data-price="80">
-          <span class="tag veg">VEG</span><div class="food-icon"></div>
+          <span class="tag veg">VEG</span>
           <h3>Veg Fried Rice</h3><p>Steamed rice tossed with fresh vegetables and spices.</p>
           <strong class="price">₹80</strong><button class="button add-btn">Add to Cart</button>
         </article>
         <article class="food-card" data-name="Chicken Biryani" data-type="Non-Veg" data-price="150">
-          <span class="tag nonveg">NON-VEG</span><div class="food-icon"></div>
+          <span class="tag nonveg">NON-VEG</span>
           <h3>Chicken Biryani</h3><p>Aromatic basmati rice cooked with spiced chicken.</p>
           <strong class="price">₹150</strong><button class="button add-btn">Add to Cart</button>
         </article>
         <article class="food-card" data-name="Masala Dosa" data-type="Veg" data-price="60">
-          <span class="tag veg">VEG</span><div class="food-icon"></div>
+          <span class="tag veg">VEG</span>
           <h3>Masala Dosa</h3><p>Crispy dosa with spiced potato filling and chutney.</p>
           <strong class="price">₹60</strong><button class="button add-btn">Add to Cart</button>
         </article>
-        <article class="food-card" data-name="Grilled Sandwich" data-type="Veg" data-price="50">
-          <span class="tag veg">VEG</span><div class="food-icon"></div>
-          <h3>Grilled Sandwich</h3><p>Toasted bread filled with vegetables and cheese.</p>
-          <strong class="price">₹50</strong><button class="button add-btn">Add to Cart</button>
-        </article>
         <article class="food-card" data-name="Fresh Juice" data-type="Beverage" data-price="40">
-          <span class="tag drink">DRINK</span><div class="food-icon"></div>
+          <span class="tag drink">DRINK</span>
           <h3>Fresh Juice</h3><p>Chilled seasonal fruit juice with no added sugar.</p>
           <strong class="price">₹40</strong><button class="button add-btn">Add to Cart</button>
         </article>
         <article class="food-card" data-name="Egg Puff" data-type="Non-Veg" data-price="25">
-          <span class="tag nonveg">NON-VEG</span><div class="food-icon"></div>
+          <span class="tag nonveg">NON-VEG</span>
           <h3>Egg Puff</h3><p>Flaky baked puff pastry with masala egg.</p>
           <strong class="price">₹25</strong><button class="button add-btn">Add to Cart</button>
         </article>
         <article class="food-card" data-name="Samosa (2 pcs)" data-type="Veg" data-price="20">
-          <span class="tag veg">VEG</span><div class="food-icon"></div>
+          <span class="tag veg">VEG</span>
           <h3>Samosa (2 pcs)</h3><p>Hot crispy samosas served with mint chutney.</p>
           <strong class="price">₹20</strong><button class="button add-btn">Add to Cart</button>
         </article>
         <article class="food-card" data-name="Filter Coffee" data-type="Beverage" data-price="15">
-          <span class="tag drink">DRINK</span><div class="food-icon"></div>
+          <span class="tag drink">DRINK</span>
           <h3>Filter Coffee</h3><p>Hot South Indian filter coffee, brewed fresh.</p>
           <strong class="price">₹15</strong><button class="button add-btn">Add to Cart</button>
         </article>
@@ -113,44 +109,21 @@
       </div>
     </section>
 
-    <section class="panel" id="specials">
-      <p class="eyebrow">A LITTLE EXTRA FOR YOU</p>
-      <h2>Today's Specials &amp; Canteen Info</h2>
-      <div class="special-box">
-        <p><strong>Canteen:</strong> RGUKT Canteen (Main Block)</p>
-        <p><strong>Chef's Special:</strong> Chicken Biryani + Fresh Juice Combo</p>
-        <p><strong>Timings:</strong> 7:30 AM – 8:30 PM (Monday to Sunday)</p>
-        <p><strong>Student Offer:</strong> Flat 10% student discount on orders!</p>
-      </div>
-      <div class="special-actions">
-        <button class="button button-light" id="notice-btn">View Canteen Notice</button>
-        <button class="button button-light" id="combo-price">Check Special Combo Price</button>
-      </div>
-      <p id="special-message" class="notice" role="status"></p>
-    </section>
-
-    <section class="panel" id="pickup">
-      <p class="eyebrow">SKIP THE QUEUE</p>
-      <h2>Student Pickup &amp; Order Desk</h2>
-      <form id="pickup-form" class="pickup-form">
-        <label>Student name<input id="student-name" type="text" placeholder="Enter your name" required></label>
-        <label>Pickup slot
-          <select id="pickup-slot" required>
-            <option value="">Select pickup slot</option>
-            <option>10:00 AM – 10:30 AM</option>
-            <option>1:00 PM – 1:30 PM</option>
-            <option>4:00 PM – 4:30 PM</option>
-            <option>7:00 PM – 7:30 PM</option>
-          </select>
-        </label>
-        <label class="wide">Cooking note (optional)<input id="note" type="text" placeholder="Less spicy, no onions, etc."></label>
-        <button class="button" type="submit">Schedule Pickup</button>
-      </form>
-      <p id="pickup-message" class="notice" role="status"></p>
-    </section>
   </main>
 
   <footer>RGUKT Campus Canteen <span>•</span> Fresh food, happy campus.</footer>
+
+  <div class="popup-backdrop" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title" hidden>
+    <div class="popup-card">
+      <button class="popup-close" id="popup-close" aria-label="Close popup">×</button>
+      <p class="eyebrow">RGUKT CAMPUS CANTEEN</p>
+      <h2 id="popup-title">Welcome!</h2>
+      <div id="popup-content">Welcome to RGUKT Campus Canteen.</div>
+      <div class="popup-actions" id="popup-actions">
+        <button class="button" id="popup-ok">OK</button>
+      </div>
+    </div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

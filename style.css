@@ -514,3 +514,143 @@ footer span {
         grid-column: auto;
     }
 }
+.biryani-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.biryani-heading img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+}
+
+.biryani-heading h1 {
+    margin: 5px 0;
+}
+
+.welcome-image {
+    display: block;
+    width: 190px;
+    height: 190px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
+/* Gentle interactive effects */
+.food-card {
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    transform-style: preserve-3d;
+}
+.food-card:hover {
+    border-color: #bda5dd;
+    box-shadow: 0 12px 26px rgba(74, 43, 123, 0.12);
+}
+.hero .button,
+.cart-actions .button,
+nav .button {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.hero .button:hover,
+.cart-actions .button:hover,
+nav .button:hover {
+    box-shadow: 0 6px 14px rgba(75, 43, 123, 0.18);
+}
+[data-aos] {
+    will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.popup-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(35, 22, 52, 0.68);
+    backdrop-filter: blur(5px);
+}
+
+.popup-backdrop[hidden] {
+    display: none !important;
+}
+
+.popup-card {
+    position: relative;
+    z-index: 100000;
+    width: min(100%, 430px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px 26px 24px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #fffdf8;
+    color: var(--ink);
+    text-align: center;
+    box-shadow: 0 22px 70px rgba(25, 12, 42, 0.3);
+    animation: popup-appear 0.3s ease-out;
+}
+
+.popup-card h2 {
+    margin: 4px 0 12px;
+}
+
+#popup-content {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.popup-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.popup-close {
+    position: absolute;
+    top: 10px;
+    right: 13px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--violet-soft);
+    color: var(--violet-dark);
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.popup-close:hover {
+    background: #dfd1f1;
+}
+
+@keyframes popup-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .popup-card {
+        padding: 28px 18px 20px;
+    }
+}
